@@ -24,11 +24,6 @@
     .social-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:#000;color:#fff;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.28);transition:transform .15s ease,opacity .15s ease}
     .social-btn:hover{transform:translateY(-1px);opacity:.92}
     .social-btn i{font-size:18px}
-    .news-feed{background:#ff6f3d;color:#fff;padding:10px 0;overflow:hidden;white-space:nowrap;position:relative}
-    .news-feed-track{display:inline-flex;align-items:center;gap:28px;min-width:max-content;padding:0 16px;animation:newsTicker 90s linear infinite;will-change:transform}
-    .news-feed:hover .news-feed-track{animation-play-state:paused}
-    .news-tip{font-size:.94rem;font-weight:600}
-    @keyframes newsTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
     .container{max-width:980px;margin:20px auto;padding:0 16px}
     .card{background:#fff;color:#222;padding:16px;border-radius:10px}
     .site-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.04)}
@@ -51,22 +46,7 @@
     </div>
   </header>
 
-  <div class="news-feed" role="region" aria-label="Dicas rápidas para manter a calma">
-    <div class="news-feed-track">
-      <span class="news-tip">🫁 Pânico: inspira 4 segundos, segura 4 e expira 6 para baixar o pico.</span>
-      <span class="news-tip">🧠 Ansiedade: usa 5-4-3-2-1 (ver, tocar, ouvir, cheirar, saborear) para regressar ao presente.</span>
-      <span class="news-tip">⚡ TDAH: trabalha em blocos curtos (10-15 min) com pausa de 2 min e lista visual de 3 tarefas.</span>
-      <span class="news-tip">🧩 Autismo: prepara pausas sensoriais, reduz estímulos e usa rotinas previsíveis em dias intensos.</span>
-      <span class="news-tip">🔁 TOC: adia o ritual 2 minutos e repete; o atraso progressivo reduz a urgência.</span>
-      <span class="news-tip">🗣️ Esquizofrenia: ativa o plano de apoio (contacto seguro, ambiente calmo, hidratação e ajuda profissional).</span>
-      <span class="news-tip">🎢 Bipolaridade: protege o sono, evita excessos e monitoriza sinais precoces de aceleração ou quebra.</span>
-      <span class="news-tip">📘 Dislexia: usa leitura com áudio, texto com bom contraste e blocos curtos para reduzir fadiga.</span>
-      <span class="news-tip">🧭 Dispraxia: divide tarefas em passos pequenos e usa apoio visual para reduzir sobrecarga motora.</span>
-      <span class="news-tip">🔥 Burnout: corta tarefas não essenciais no dia crítico e prioriza recuperação física.</span>
-      <span class="news-tip">🌤️ Depressão: define uma micro-meta diária (banho, caminhada curta, refeição) e celebra o progresso.</span>
-      <span class="news-tip">🚨 Crise aguda: em emergência liga 112 ou SNS 24 (808 24 24 24).</span>
-    </div>
-  </div>
+  <div class="news-feed" role="note" aria-label="Contactos de emergência" style="background:#b9461f;color:#fff;padding:10px 14px;text-align:center;font-size:.92rem;line-height:1.7;white-space:normal"><strong>Em crise?</strong> <a href="tel:112" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">112</a> (emergência) · <a href="tel:1411" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">1411</a> (prevenção do suicídio e apoio psicológico) · SNS 24 <a href="tel:808242424" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">808 24 24 24</a>, opção 4</div>
 
   <nav class="site-nav" aria-label="Navegação principal">
     <div class="container" style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 4px">
@@ -81,7 +61,21 @@
   <main class="container">
     <h1 style="color:#fff">Recursos</h1>
     <div class="card" style="margin-top:12px">
-      <p style="margin:0">Aqui irei adicionar PDFs, guias simples e estudos adaptados numa linguagem acessível.</p>
+      <h2 style="margin:0 0 12px;font-size:1.2rem">Dicas rápidas</h2>
+      <ul style="margin:0;padding:0;list-style:none;line-height:1.7">
+        <li style="margin-bottom:10px">🫁 Pânico: inspira 4 segundos, segura 4 e expira 6 para baixar o pico.</li>
+        <li style="margin-bottom:10px">🧠 Ansiedade: usa 5-4-3-2-1 (ver, tocar, ouvir, cheirar, saborear) para regressar ao presente.</li>
+        <li style="margin-bottom:10px">⚡ TDAH: trabalha em blocos curtos (10-15 min) com pausa de 2 min e lista visual de 3 tarefas.</li>
+        <li style="margin-bottom:10px">🧩 Autismo: prepara pausas sensoriais, reduz estímulos e usa rotinas previsíveis em dias intensos.</li>
+        <li style="margin-bottom:10px">🔁 TOC: adia o ritual 2 minutos e repete; o atraso progressivo reduz a urgência.</li>
+        <li style="margin-bottom:10px">🗣️ Esquizofrenia: ativa o plano de apoio (contacto seguro, ambiente calmo, hidratação e ajuda profissional).</li>
+        <li style="margin-bottom:10px">🎢 Bipolaridade: protege o sono, evita excessos e monitoriza sinais precoces de aceleração ou quebra.</li>
+        <li style="margin-bottom:10px">📘 Dislexia: usa leitura com áudio, texto com bom contraste e blocos curtos para reduzir fadiga.</li>
+        <li style="margin-bottom:10px">🧭 Dispraxia: divide tarefas em passos pequenos e usa apoio visual para reduzir sobrecarga motora.</li>
+        <li style="margin-bottom:10px">🔥 Burnout: corta tarefas não essenciais no dia crítico e prioriza recuperação física.</li>
+        <li style="margin-bottom:10px">🌤️ Depressão: define uma micro-meta diária (banho, caminhada curta, refeição) e celebra o progresso.</li>
+      </ul>
+      <p style="margin:12px 0 0;font-size:.9rem;color:#555">Estas dicas não substituem o acompanhamento profissional.</p>
     </div>
   </main>
 
@@ -103,7 +97,8 @@
       <div style="color:var(--muted)">Obrigado por visitares a secção de Recursos. Se precisares de ajuda imediata, contacta os serviços de emergência:
         <ul style="margin:6px 0 0 18px;padding:0">
           <li><strong>112</strong> — Emergência geral (polícia, bombeiros, INEM).</li>
-          <li><strong>SNS 24</strong> — Linha de saúde 24/7: <a href="tel:808242424">808 24 24 24</a>.</li>
+          <li><strong>SNS 24</strong> — Linha de saúde 24/7: <a href="tel:808242424">808 24 24 24</a> (opção 4 para aconselhamento psicológico).</li>
+          <li><strong>1411</strong> — Linha Nacional de Prevenção do Suicídio e Apoio Psicológico: <a href="tel:1411">1411</a>.</li>
           <li><strong>SOS Voz Amiga</strong> — Apoio emocional: <a href="tel:+351213544545">213 544 545</a> (ou <a href="tel:+351912802669">912 802 669</a>).</li>
         </ul>
       </div>

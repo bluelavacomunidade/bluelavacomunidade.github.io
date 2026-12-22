@@ -19,11 +19,8 @@
     }
     .top-banner{background:linear-gradient(180deg,#000f2a,#2b4cb8);color:#fff;padding:14px 16px}
     .top-banner-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
-    .news-feed{background:#ff6f3d;color:#fff;padding:10px 0;overflow:hidden;white-space:nowrap;position:relative}
-    .news-feed-track{display:inline-flex;align-items:center;gap:28px;min-width:max-content;padding:0 16px;animation:newsTicker 90s linear infinite;will-change:transform}
-    .news-feed:hover .news-feed-track{animation-play-state:paused}
-    .news-tip{font-size:.94rem;font-weight:600}
-    @keyframes newsTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+    .social-btn{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;background:#000;color:#fff;text-decoration:none;box-shadow:0 4px 10px rgba(0,0,0,.28)}
+    .social-btn i{font-size:18px}
     .banner-title{font-weight:700;font-size:1.05rem;font-family:'Inter',sans-serif}
     .site-nav{background:#fff;border-bottom:1px solid rgba(0,0,0,.04)}
     .site-nav .nav-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;min-height:44px;border-radius:999px;border:1px solid #dbe8ff;background:#f8fbff;color:#1f4f8f;text-decoration:none;font-family:'Inter',sans-serif;font-weight:700;transition:transform .15s ease, box-shadow .15s ease, background .15s ease, color .15s ease}
@@ -38,18 +35,14 @@
     #dDefinition{max-width:74ch}
     #dDefinition p{margin:0 0 1.1em;line-height:1.86;font-size:1.03rem;color:#222}
     .simple-box{margin-top:12px;background:#f3f8ff;border:1px solid #d5e6ff;border-radius:10px;padding:12px}
-    .comments{margin-top:22px}
-    .story-call{margin:0 0 12px;padding:10px 12px;background:#fff8e8;border:1px solid #ffe2a6;border-radius:8px;font-weight:700;color:#6a4a00;font-family:'Inter',sans-serif}
-    .like-popcorn{background:#fff3d9;color:#6a4a00;border:1px solid #ffd48a;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif}
-    input,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;font-family:'Inter',sans-serif}
-    textarea{min-height:110px;resize:vertical}
-    button{background:var(--primary);color:#fff;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif}
-    .comment{background:#fafafa;border:1px solid #ececec;border-radius:10px;padding:12px;margin:10px 0;font-family:'Inter',sans-serif}
     .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
     .back{display:inline-block;margin-bottom:12px;text-decoration:none;color:#1a5eb8;font-weight:700;font-family:'Inter',sans-serif}
     .dis-image{width:100%;height:280px;object-fit:cover;border-radius:10px}
     .source{margin-top:18px;font-size:.95rem}
     .source a{color:var(--primary)}
+    .stories-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;background:#4A90E2;color:#fff;font-weight:700;text-decoration:none;box-shadow:0 8px 18px rgba(74,144,226,.28)}
+    .stories-link:hover{background:#3a7fd0}
+    .stories-link:focus-visible{outline:2px solid #1f4f8f;outline-offset:2px}
     @media(max-width:700px){
       .dis-image{height:200px}
       .card{padding:14px}
@@ -73,22 +66,7 @@
     </div>
   </header>
 
-  <div class="news-feed" role="region" aria-label="Dicas rápidas para manter a calma">
-    <div class="news-feed-track">
-      <span class="news-tip">🫁 Pânico: inspira 4 segundos, segura 4 e expira 6 para baixar o pico.</span>
-      <span class="news-tip">🧠 Ansiedade: usa 5-4-3-2-1 (ver, tocar, ouvir, cheirar, saborear) para regressar ao presente.</span>
-      <span class="news-tip">⚡ TDAH: trabalha em blocos curtos (10-15 min) com pausa de 2 min e lista visual de 3 tarefas.</span>
-      <span class="news-tip">🧩 Autismo: prepara pausas sensoriais, reduz estímulos e usa rotinas previsíveis em dias intensos.</span>
-      <span class="news-tip">🔁 TOC: adia o ritual 2 minutos e repete; o atraso progressivo reduz a urgência.</span>
-      <span class="news-tip">🗣️ Esquizofrenia: ativa o plano de apoio (contacto seguro, ambiente calmo, hidratação e ajuda profissional).</span>
-      <span class="news-tip">🎢 Bipolaridade: protege o sono, evita excessos e monitoriza sinais precoces de aceleração ou quebra.</span>
-      <span class="news-tip">📘 Dislexia: usa leitura com áudio, texto com bom contraste e blocos curtos para reduzir fadiga.</span>
-      <span class="news-tip">🧭 Dispraxia: divide tarefas em passos pequenos e usa apoio visual para reduzir sobrecarga motora.</span>
-      <span class="news-tip">🔥 Burnout: corta tarefas não essenciais no dia crítico e prioriza recuperação física.</span>
-      <span class="news-tip">🌤️ Depressão: define uma micro-meta diária (banho, caminhada curta, refeição) e celebra o progresso.</span>
-      <span class="news-tip">🚨 Crise aguda: em emergência liga 112 ou SNS 24 (808 24 24 24).</span>
-    </div>
-  </div>
+  <div class="news-feed" role="note" aria-label="Contactos de emergência" style="background:#b9461f;color:#fff;padding:10px 14px;text-align:center;font-size:.92rem;line-height:1.7;white-space:normal"><strong>Em crise?</strong> <a href="tel:112" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">112</a> (emergência) · <a href="tel:1411" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">1411</a> (prevenção do suicídio e apoio psicológico) · SNS 24 <a href="tel:808242424" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">808 24 24 24</a>, opção 4</div>
 
   <nav class="site-nav" aria-label="Main navigation">
     <div class="container" style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 4px">
@@ -112,32 +90,20 @@
       <p class="source"><strong>Fonte científica:</strong> <a id="dSource" href="#" target="_blank" rel="noopener noreferrer"></a></p>
       <div class="simple-box">
         <p style="margin:0 0 8px"><strong>Explicação simples:</strong> <span id="dSimple"></span></p>
-        <a href="#commentsCard" style="font-weight:700;color:#1a5eb8;text-decoration:none">Ir para comentários ↓</a>
       </div>
-    </section>
-
-    <section class="card comments" id="commentsCard" style="display:none">
-      <h2>Comentários da comunidade</h2>
-      <p class="story-call">O seu testemunho pode ajudar alguém — publica com nome ou em anónimo.</p>
-      <div style="margin-bottom:10px">
-        <input id="nameInput" placeholder="O seu nome (opcional)">
-        <label style="display:inline-flex;align-items:center;gap:6px;margin-left:12px"><input id="anonInput" type="checkbox"> Anónimo</label>
-      </div>
-      <textarea id="textInput" placeholder="Como é que lida com a perturbação? Que estratégias usa?"></textarea>
-      <div style="text-align:right;margin-top:10px">
-        <button id="sendBtn">Publicar Testemunho</button>
-      </div>
-      <div id="commentsList" style="margin-top:14px"></div>
+      <p style="margin:18px 0 0"><a id="dStories" class="stories-link" href="comunidade.html?tab=historias" target="_top">Ler histórias de quem vive com esta condição</a></p>
+      <div id="dComments"></div>
     </section>
   </div>
 
+  <script src="stories-config.js"></script>
+  <script src="bluelava-community.js"></script>
   <script>
     const disorders = [
       {
         id: 1,
         category: 'Stress',
-        prevalencePt: 25,
-        image: 'assets/images/stress-real.png',
+        image: 'assets/images/stress-real.jpg',
         shortDescription: 'Resposta física e emocional a sobrecarga, comum em contextos de trabalho de alta pressão.',
         simpleExplanation: 'No dia a dia, pode parecer que a cabeça nunca desliga: irritação fácil, tensão no corpo, cansaço constante e sensação de estar sempre no limite.',
         sourceLabel: 'APA - Stress effects on body',
@@ -152,8 +118,7 @@
       {
         id: 2,
         category: 'Ansiedade',
-        prevalencePt: 16.5,
-        image: 'assets/images/ansiedade-real.png',
+        image: 'assets/images/ansiedade-real.jpg',
         shortDescription: 'Preocupação excessiva, persistente e difícil de controlar, com sintomas físicos associados.',
         simpleExplanation: 'Sente-se em estado de alerta contínuo: preocupações intensas, tensão e sintomas físicos como palpitações ou insónia.',
         sourceLabel: 'NIMH - Anxiety Disorders',
@@ -168,8 +133,7 @@
       {
         id: 3,
         category: 'Burnout',
-        prevalencePt: 10,
-        image: 'assets/images/burnout-real.png',
+        image: 'assets/images/burnout-real.jpg',
         shortDescription: 'Exaustão ligada ao trabalho, com distanciamento emocional e menor eficácia profissional.',
         simpleExplanation: 'Sensação de esgotamento ligada ao trabalho, perda de motivação e sensação de incapacidade para cumprir tarefas.',
         sourceLabel: 'WHO - Burn-out (ICD-11)',
@@ -184,8 +148,7 @@
       {
         id: 4,
         category: 'Depressão',
-        prevalencePt: 7.9,
-        image: 'assets/images/depressao-real.png',
+        image: 'assets/images/depressao-real.jpg',
         shortDescription: 'Humor deprimido persistente, perda de interesse e alterações de sono, energia e concentração.',
         simpleExplanation: 'Tristeza persistente, perda de interesse em atividades e falta de energia que afetam o dia a dia.',
         sourceLabel: 'WHO - Depressive disorder',
@@ -200,8 +163,7 @@
       {
         id: 5,
         category: 'Pânico',
-        prevalencePt: 4,
-        image: 'assets/images/panico-real.png',
+        image: 'assets/images/panico-real.jpg',
         shortDescription: 'Ataques súbitos de medo intenso com sintomas físicos marcantes.',
         simpleExplanation: 'Episódios súbitos de medo intenso com sintomas físicos (falta de ar, palpitações), que podem surgir sem aviso.',
         sourceLabel: 'NHS - Panic disorder',
@@ -216,8 +178,7 @@
       {
         id: 6,
         category: 'TOC',
-        prevalencePt: 1.5,
-        image: 'assets/images/toc-real.png',
+        image: 'assets/images/toc-real.jpg',
         shortDescription: 'Obsessões intrusivas e compulsões repetitivas para reduzir ansiedade.',
         simpleExplanation: 'Pensamentos intrusivos e rituais repetitivos realizados para aliviar ansiedade, que acabam por consumir tempo e energia.',
         sourceLabel: 'NIMH - Obsessive-Compulsive Disorder',
@@ -232,8 +193,7 @@
       {
         id: 7,
         category: 'Esquizofrenia',
-        prevalencePt: 0.43,
-        image: 'assets/images/esquizofrenia-real.png',
+        image: 'assets/images/esquizofrenia-real.jpg',
         shortDescription: 'Perturbação grave com possíveis alucinações, delírios e alterações cognitivas.',
         simpleExplanation: 'Pode envolver experiências psicóticas (ex.: ouvir vozes), alterações de pensamento e dificuldades cognitivas que exigem acompanhamento contínuo.',
         sourceLabel: 'WHO - Schizophrenia',
@@ -248,8 +208,7 @@
       {
         id: 8,
         category: 'Autismo',
-        prevalencePt: 1.2,
-        image: 'assets/images/autismo-real.png',
+        image: 'assets/images/autismo-real.jpg',
         shortDescription: 'Condição do neurodesenvolvimento com diferenças na comunicação social e padrões repetitivos.',
         simpleExplanation: 'Diferenças na interação social, rotinas preferenciais e sensibilidades sensoriais; cada pessoa apresenta um perfil único.',
         sourceLabel: 'NICE - Autism guideline',
@@ -263,46 +222,10 @@
       }
     ];
 
-    function commentsKey(id) { return `bluelava_comments_${id}`; }
-    function loadComments(id) { try { return JSON.parse(localStorage.getItem(commentsKey(id)) || '[]'); } catch { return []; } }
-    function saveComments(id, comments) { localStorage.setItem(commentsKey(id), JSON.stringify(comments)); }
-    function escapeHtml(str) { return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-
-    function renderComments(disorderId) {
-      const comments = loadComments(disorderId);
-      const list = document.getElementById('commentsList');
-      if (!comments || comments.length === 0) { list.innerHTML = '<p>Seja o primeiro a partilhar.</p>'; return; }
-      list.innerHTML = comments.map(c => `
-        <article class="comment">
-          <div class="row"><strong>${escapeHtml(c.anonymous ? 'Anónimo' : (c.name||'Sem nome'))}</strong><small>${new Date(c.createdAt).toLocaleString('pt-PT')}</small></div>
-          <p style="margin:8px 0 10px">${escapeHtml(c.text)}</p>
-          <button class="like-popcorn" onclick="likeComment(${disorderId}, ${c.id})">🍿 ${c.likes||0}</button>
-        </article>
-      `).join('');
-    }
-
-    function likeComment(disorderId, commentId) {
-      const comments = loadComments(disorderId);
-      const it = comments.find(x => x.id === commentId); if (!it) return; it.likes = (it.likes||0)+1; saveComments(disorderId, comments); renderComments(disorderId);
-    }
-
-    function bindForm(disorderId) {
-      document.getElementById('sendBtn').addEventListener('click', function(){
-        const name = document.getElementById('nameInput').value.trim();
-        const anonymous = document.getElementById('anonInput').checked;
-        const text = document.getElementById('textInput').value.trim();
-        if (!text) return alert('Escreva um testemunho.');
-        const comments = loadComments(disorderId);
-        comments.unshift({ id: Date.now(), name, anonymous, text, likes:0, createdAt: Date.now() });
-        saveComments(disorderId, comments); document.getElementById('textInput').value = ''; renderComments(disorderId);
-      });
-    }
-
     function render() {
       const params = new URLSearchParams(window.location.search); const id = Number(params.get('id'));
       // preserve anonymous preference when arriving via the main entry
       if (params.get('anon') === '1') {
-        try { document.getElementById('anonInput').checked = true; } catch(e) {}
         const back = document.querySelector('.back'); if (back) back.href = 'comunidade.html?tab=compreender&anon=1';
         // update top navigation links to include anon param
         document.querySelectorAll('.site-nav a').forEach(a=>{
@@ -317,16 +240,22 @@
       document.title = `BlueLava - ${item.category}`;
       document.getElementById('dImage').src = item.image; document.getElementById('dImage').alt = item.category;
       document.getElementById('dTitle').textContent = item.category;
-      document.getElementById('dMeta').textContent = `🇵🇹 ${item.prevalencePt}% da população portuguesa`;
+      const meta = { 2: '🇵🇹 16,5% dos adultos num ano (dados de 2008–2009)', 4: '🇵🇹 Perturbações do humor, que incluem a depressão: 7,9% dos adultos num ano (dados de 2008–2009)' };
+      document.getElementById('dMeta').textContent = meta[item.id] || '';
       document.getElementById('dDesc').textContent = item.shortDescription;
       document.getElementById('dDefinition').innerHTML = item.longDescription;
       document.getElementById('dSource').href = item.sourceUrl; document.getElementById('dSource').textContent = item.sourceLabel;
       document.getElementById('dSimple').textContent = item.simpleExplanation;
-      document.getElementById('detailsCard').style.display = 'block'; document.getElementById('commentsCard').style.display = 'block';
-      bindForm(id); renderComments(id);
+      document.getElementById('detailsCard').style.display = 'block';
+      const slugs = {1:'stress',2:'ansiedade',3:'burnout',4:'depressao',5:'panico',6:'toc',7:'esquizofrenia',8:'autismo'};
+      const slug = slugs[item.id];
+      const storiesLink = document.getElementById('dStories');
+      storiesLink.href = 'comunidade.html?tab=historias&categoria=' + encodeURIComponent(slug);
+      storiesLink.textContent = 'Ler histórias de quem vive com ' + item.category;
+      if (window.BlueLava) BlueLava.mountComments(document.getElementById('dComments'), { condition_slug: slug });
     }
 
-    render(); window.likeComment = likeComment;
+    render();
   </script>
 </body>
 </html>

@@ -11,6 +11,7 @@
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.6;background-color:#0b1f3d;background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)),url('assets/images/background-fixed.jpg'),url('assets/images/background website.jpeg');background-repeat:no-repeat,no-repeat,no-repeat;background-position:center center,center center,center center;background-size:cover,cover,cover;background-attachment:fixed,fixed,fixed}
     body{min-height:100vh}
+    body.modal-open{overflow:hidden}
     a{color:inherit;text-decoration:none}
     .page-shell{max-width:1120px;margin:0 auto;padding:0 16px 40px}
     .top-banner{background:linear-gradient(180deg,#000f2a,#2b4cb8);color:#fff;padding:14px 16px}
@@ -21,57 +22,66 @@
     .hero{padding:40px 0 24px}
     .hero h1{margin:0 0 10px;font-size:clamp(2.2rem,3vw,3.4rem);line-height:1.04;color:#fff;text-shadow:0 20px 35px rgba(0,0,0,.25)}
     .hero p{max-width:760px;margin:0;color:#e8ecf4;font-size:1.02rem;line-height:1.75}
-    .news-feed{background:#ff6f3d;color:#fff;padding:10px 0;overflow:hidden;white-space:nowrap;position:relative}
-    .news-feed-track{display:inline-flex;align-items:center;gap:28px;min-width:max-content;padding:0 16px;animation:newsTicker 70s linear infinite;will-change:transform}
-    .news-feed:hover .news-feed-track{animation-play-state:paused}
-    .news-feed-item{font-size:.95rem;font-weight:500}
-    @keyframes newsTicker{0%{transform:translateX(0)}100%{transform:translateX(calc(-100%))}}
-    .story-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1000px;margin:32px auto 0}
-    .story-card{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 28px 70px rgba(10,20,50,.18);border:1px solid rgba(255,255,255,.14)}
-    .story-meta{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-    .story-author{font-size:1rem;font-weight:700;color:#141922}
-    .story-badge{background:rgba(74,144,226,.12);color:#1752a8;font-size:.85rem;font-weight:700;padding:.3rem .75rem;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
-    .story-date{color:var(--muted);font-size:.95rem;margin-bottom:8px}
-    .story-reactions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:.95rem;color:#475569}
-    .story-reaction{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(74,144,226,.08);color:#153f73}
-    .reaction-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-    .reaction-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;border:1px solid rgba(74,144,226,.2);background:#f8fbff;color:#153f73;font-size:1.1rem;cursor:pointer;transition:transform .2s ease,background .2s ease}
-    .reaction-button:hover{transform:translateY(-1px);background:#eaf4ff}
-    .comment-actions{display:flex;gap:10px;margin-bottom:14px}
-    .comment-button{padding:10px 14px;border:none;border-radius:999px;background:#4A90E2;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease}
-    .comment-button:hover{transform:translateY(-1px);background:#3a78c0}
-    .comment-panel{display:none;background:rgba(255,255,255,.92);border:1px solid rgba(74,144,226,.18);border-radius:18px;padding:16px;margin-bottom:18px}
-    .comment-panel.open{display:block}
-    .comment-textarea{width:100%;min-height:100px;padding:12px;border:1px solid #d1d5db;border-radius:16px;background:#f8fafc;resize:vertical;line-height:1.7;color:#111;margin-bottom:10px}
-    .comment-note{font-size:.9rem;color:#475569;margin-bottom:10px}
-    .comment-save{padding:10px 16px;border:none;border-radius:999px;background:#4A90E2;color:#fff;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease}
-    .comment-save:hover{transform:translateY(-1px);background:#3a78c0}
-    .comment-status{font-size:.9rem;color:#1752a8}
-    .story-body{white-space:pre-wrap;font-size:1rem;color:#232b35;line-height:1.85}
-    .story-body p{margin:0 0 1.2rem}
-    .story-body p:last-child{margin-bottom:0}
-    .story-cta{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px 28px;margin:24px 0;backdrop-filter:blur(10px)}
+    .story-cta{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:24px 28px;margin:24px 0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
     .story-cta h2{margin:0 0 10px;font-size:1.4rem;color:#fff}
     .story-cta p{margin:0;color:#e8ecf4;line-height:1.75;font-size:1rem}
-    .story-cta button{margin-top:18px;padding:12px 20px;border:none;border-radius:999px;background:#4A90E2;color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:transform .2s ease,background .2s ease}
-    .story-cta button:hover{transform:translateY(-1px);background:#3a78c0}
-    .story-form-wrapper{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,18,42,.82);backdrop-filter:blur(10px);z-index:999;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}
-    .story-form-wrapper.open{visibility:visible;opacity:1;pointer-events:auto}
-    .story-form-card{background:#fff;border-radius:28px;max-width:760px;width:100%;padding:28px;box-shadow:0 32px 70px rgba(0,0,0,.28);color:#141922}
-    .story-form-card h2{margin:0 0 12px;font-size:1.7rem}
-    .story-form-card p{margin:0 0 18px;color:#475569;line-height:1.8}
-    .story-form-card label{display:block;font-weight:700;margin-bottom:10px;color:#242f3d}
-    .story-form-card textarea{width:100%;min-height:160px;padding:14px 16px;font-size:1rem;border:1px solid #d1d5db;border-radius:16px;background:#f8fafc;resize:vertical;line-height:1.7;color:#111}
-    .story-form-card .field-note{margin:10px 0 16px;font-size:.95rem;color:#475569}
-    .story-form-card .additional-parts{display:none;gap:18px}
-    .story-form-card .additional-parts.open{display:block}
-    .story-form-card .form-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px}
-    .story-form-card button{padding:12px 20px;border:none;border-radius:999px;font-size:1rem;font-weight:700;cursor:pointer}
-    .story-form-card .button-secondary{background:#f1f5f9;color:#111}
-    .story-form-card .button-primary{background:#4A90E2;color:#fff}
-    .story-form-card .close-form{position:absolute;top:18px;right:18px;border:none;background:transparent;color:#475569;font-size:1rem;cursor:pointer}
-    .footer{margin-top:44px;padding:18px 0;color:#e2e8f0;text-align:center;font-size:.95rem}
+    .story-cta a{color:#fff;text-decoration:underline}
+    .share-row{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 22px;border:0;border-radius:999px;background:var(--primary);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 8px 18px rgba(74,144,226,.28);text-decoration:none}
+    .btn:hover{background:#3a7fd0}
+    .btn:disabled{opacity:.6;cursor:wait}
+    .btn:focus-visible,.chip:focus-visible,.link-btn:focus-visible,.modal-close:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px #1f4f8f}
+    .btn-light{background:#fff;color:#1f4f8f;border:1px solid #dbe8ff;box-shadow:none}
+    .btn-light:hover{background:#eef6ff}
+    .notice{background:#fff7e6;border:1px solid #f1d39a;color:#5c3d00;border-radius:14px;padding:12px 16px;margin:0 0 18px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+    .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#f8fbff;border:1px solid #dbe8ff;color:#1f4f8f;font:inherit;font-size:.93rem;font-weight:700;cursor:pointer}
+    .chip:hover{background:#eef6ff}
+    .chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+    .chip .count{font-weight:600;opacity:.8}
+    .story-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1000px;margin:24px auto 0}
+    .story-card{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 28px 70px rgba(10,20,50,.18);border:1px solid rgba(255,255,255,.14);min-width:0}
+    .story-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+    .story-author{font-size:1rem;font-weight:700;color:#141922;overflow-wrap:anywhere}
+    .story-badge{background:rgba(74,144,226,.12);color:#1752a8;font-size:.85rem;font-weight:700;padding:.3rem .75rem;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+    .story-date{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+    .story-body{position:relative;font-size:1rem;color:#232b35;line-height:1.85;overflow-wrap:anywhere}
+    .story-body p{margin:0 0 1.2rem}
+    .story-body p:last-child{margin-bottom:0}
+    .story-body.collapsed{max-height:13.5em;overflow:hidden}
+    .story-body.collapsed.overflows::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.5em;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+    .story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:16px}
+    .link-btn{background:none;border:0;padding:6px 0;font:inherit;color:#1a5eb8;font-weight:700;cursor:pointer;text-decoration:underline}
+    .link-btn.small{font-size:.85rem;font-weight:500;color:#5b6774}
+    .link-btn:disabled{cursor:default;text-decoration:none}
+    .list-msg{color:#fff;text-align:center;margin:24px 0 0}
+    .more-wrap{text-align:center;margin:28px 0 0}
+    .site-foot{max-width:1000px;margin:36px auto 0;color:#e8ecf4;font-size:.93rem;text-align:center}
+    .site-foot p{margin:4px 0}
+    .site-foot a{color:#fff;text-decoration:underline}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(5,15,35,.72);display:flex;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:100}
+    .modal-backdrop[hidden]{display:none}
+    .modal{background:#fff;color:#141922;border-radius:20px;width:100%;max-width:640px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.4);margin:auto 0}
+    .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+    .modal h2{margin:0;font-size:1.35rem}
+    .modal-close{flex:none;width:44px;height:44px;border-radius:999px;border:1px solid #dbe8ff;background:#f8fbff;color:#1f4f8f;font-size:1.4rem;line-height:1;cursor:pointer}
+    .field{display:grid;gap:6px;margin:0 0 14px}
+    .field label{font-weight:700}
+    .hint{margin:0;color:#5b6774;font-size:.88rem}
+    .field input[type=text],.field select,.field textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d8ee;border-radius:10px;background:#fff;color:#141922}
+    .field textarea{min-height:220px;resize:vertical}
+    .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
+    .rules{background:#f3f8ff;border:1px solid #d5e6ff;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:.93rem}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:.94rem}
+    .check input{margin-top:4px;flex:none;width:18px;height:18px}
+    .check a,.form-status a{color:#1a5eb8;text-decoration:underline}
+    .form-status{margin:12px 0 0;padding:10px 12px;border-radius:10px;font-size:.95rem}
+    .form-status:empty{display:none}
+    .form-status.ok{background:#e9f7ef;border:1px solid #b7e2c7;color:#1d5a35}
+    .form-status.err{background:#fdecea;border:1px solid #f3c2bb;color:#8a2a1a}
+    .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
     @media (min-width:720px){.top-banner-inner{justify-content:space-between}.story-grid{gap:28px}}
+    @media (max-width:520px){.story-card{padding:20px}.story-cta{padding:20px}.modal{padding:18px}}
   </style>
 </head>
 <body>
@@ -81,332 +91,354 @@
       <div class="banner-subtitle">Histórias</div>
     </div>
   </div>
-  <div class="news-feed" role="region" aria-label="Dicas rápidas para manter a calma">
-    <div class="news-feed-track">
-      <div class="news-feed-item">Aqui estão as histórias reais partilhadas pela nossa comunidade.</div>
-      <div class="news-feed-item">Humberto, Sky, Sky (Micéu Bizarro) e Ametista.</div>
-      <div class="news-feed-item">Cuidar da saúde mental começa por ouvir, partilhar e pedir ajuda.</div>
-    </div>
-  </div>
+  <div class="news-feed" role="note" aria-label="Contactos de emergência" style="background:#b9461f;color:#fff;padding:10px 14px;text-align:center;font-size:.92rem;line-height:1.7;white-space:normal"><strong>Em crise?</strong> <a href="tel:112" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">112</a> (emergência) · <a href="tel:1411" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">1411</a> (prevenção do suicídio e apoio psicológico) · SNS 24 <a href="tel:808242424" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">808 24 24 24</a>, opção 4</div>
 
   <main class="page-shell">
     <section class="hero">
       <h1>Histórias reais de quem viveu a experiência</h1>
-      <p>Estas quatro partilhas são a versão estática da página de histórias: não há feed dinâmico, apenas relatos directos de quem passou por um processo de saúde mental.</p>
+      <p>Um espaço para ler e partilhar. Escolhe a categoria que mais se parece contigo para encontrares quem passou pelo mesmo.</p>
+    </section>
+
+    <section class="story-cta" role="note">
+      <p><strong>Antes de leres:</strong> estas histórias podem falar de psicose, internamento, consumo de drogas, perda e pensamentos difíceis. São experiências pessoais e não substituem aconselhamento médico. Se alguma te afetar, faz uma pausa e fala com alguém. Podes ligar <a href="tel:1411"><strong>1411</strong></a>.</p>
     </section>
 
     <section class="story-cta">
-      <h2>Partilha a tua história</h2>
-      <p>Ajuda outras pessoas com a tua experiência e inspira a comunidade. Clica para abrir o formulário.</p>
-      <button id="openStoryForm">Abrir formulário</button>
-    </section>
-
-    <section class="story-form-wrapper" id="storyForm">
-      <div class="story-form-card">
-        <button class="close-form" id="closeStoryForm">Fechar</button>
-        <h2>Escreve a tua história</h2>
-        <p>Escreve a parte 1 da história. Se ultrapassar 10000 caracteres, serão mostradas as opções para parte 2 e parte 3.</p>
-        <label for="storyPart1">Parte 1</label>
-        <textarea id="storyPart1" aria-label="Parte 1 da história" maxlength="30000"></textarea>
-        <div class="field-note" id="part1Count">0 / 10000 caracteres</div>
-        <div class="additional-parts" id="extraParts">
-          <div>
-            <label for="storyPart2">Parte 2</label>
-            <textarea id="storyPart2" aria-label="Parte 2 da história"></textarea>
-          </div>
-          <div>
-            <label for="storyPart3">Parte 3</label>
-            <textarea id="storyPart3" aria-label="Parte 3 da história"></textarea>
-          </div>
+      <div class="share-row">
+        <div>
+          <h2>Partilha a tua história</h2>
+          <p id="shareText">A tua experiência pode ajudar alguém a sentir-se menos sozinho. Tudo é lido antes de aparecer no site.</p>
         </div>
-        <div class="form-actions">
-          <button type="button" class="button-secondary" id="closeStoryFormFooter">Cancelar</button>
-          <button type="button" class="button-primary">Enviar</button>
-        </div>
+        <button type="button" class="btn" id="shareBtn"><i class="fa-solid fa-pen" aria-hidden="true"></i> Escrever a minha história</button>
       </div>
     </section>
 
-    <section class="story-grid">
-      <article class="story-card" data-story-key="sky-miceu">
-        <div class="story-meta">
-          <span class="story-author">Sky (Micéu Bizarro)</span>
-          <span class="story-badge">Partilha</span>
-        </div>
-        <div class="story-date">Publicado a 30 de abril de 2026</div>
-        <div class="story-reactions">
-          <span class="story-reaction" data-reaction-emoji="🤯" data-initial-count="1">🤯 1</span>
-          <span class="story-reaction" data-reaction-emoji="🫂" data-initial-count="2">🫂 2</span>
-        </div>
-        <div class="reaction-actions"></div>
-        <div class="story-body">
-          <p>Ah e tem mais! Depois do relacionamento que mencionei, quando comecei a ter "visões" e a ouvir as vozes com mais vividez e constância, eu tinha uma crush, um rapaz de Belém. E eu via e visitava mundos meus, de "outras pessoas", "dele", "com ele" (o avatar/a entidade/"a alma" dele/a personificação dele em mim). E eu via arte, em vários formatos, animações, cinema-like stuff, locais arquitetonicamente kindos, e via até mundos impossíveis e várias coisas tipo inter-dimensionais. E eu vejo essas coisas com uma precisão artística e têm tanta beleza. Vejo principalmente coisas bonitas, paisagens por exemplo que vi (e até as que nunca vi em lado nenhum). E é aí que quero chegar.</p>
-          <p>Involuntariamente "vi-o" a andar pelo bairro dele. Numa zona muito específica. E como é que eu sei que é o bairro dele, se eu nunca lá tinha entrado? Se eu estava a milhas de distância noutro país? Porque mais tarde visitei o bairro, visitei Belém pela primeira vez e andei e procurei e encontrei a zona que eu "vi" meses antes.</p>
-          <p>Esse rapaz também fez algo uma vez (vi num story dele do ig ao pé do cão dele) que eu faço involuntariamente quando me zango ou fico com raiva, enrugar o focinho. Como os canídeos, como os lobos. Não sei se quando ele fez foi involuntariamente ou não, mas eu já fazia. Com um médico dentro da parapsicologia adivinhei quantas pedras tinha numa mão, sem as ver ou contar, peguei nelas duma vez, sem olhar e depois disse o número que a "visão"/pseudo-alucinação me mostrou. 5. Não sei como essas coisas aconteceram e porquê.</p>
-          <p>Tenho um amigo que brinca que isso vai ser granda cena se eu adivinhar os números do euromilhões haha. Também resolvo problemas matemáticos às vezes voluntariamente e outras involuntariamente com as visões/pseudo-alucinações. Mas também fica assustador quando alguém crosses me ou eu tenho um mau feeling sobre alguém e vejo essa pessoa temporariamente feia ou deformada. Ou quando as vozes de dentro veem ligeiramente afinadas ou graves. Pra mim isso é estranho, dentro de toda a estranheza. Mas voltam todos ao normal aqui dentro visual e sonoricamente, bonitos e limpos at the end of all.</p>
-          <p>O meu cérebro também me destaca na realidade padrões com intuito de fazer "impressão", com algo visível no mundo ou também através de padrões mentais que fazem "impressão", se por exemplo fui pelo caminho errado depois de ter visto no google maps o trilho certo. Se por exemplo estou a pensar de uma forma que não me agrada ou pode me magoar. É um mundo aqui. Vários até. Mas eu não fiquei a tripar sozinha. Pedi. Ajuda. "Não percebo isto. Isto está a consumir-me e a ser overwhelming pra mim, preciso de ajuda". E foi o suficiente, para alguém ter me entendido. E depois não foi só uma pessoa a entender, foram duas, depois passaram a três, quatro, várias e assim vai: uma rede de apoio real.</p>
-          <p>Então eu acredito no processo. Então eu não estou sozinha. Então eu não tenho de engolir o choro, engolir a minha dor, engolir o meu assombro, e passar por algo tão intenso fechada. Há pessoas reais que no mundo real nos ajudam realmente. So I hold on to that & I hold on to myself and my community. It really does take a village! ❤️</p>
-        </div>
-      </article>
+    <div class="notice" id="offlineNotice" role="status" hidden>Não foi possível ligar à comunidade agora. Estás a ver apenas as histórias guardadas neste site.</div>
 
-      <article class="story-card" data-story-key="sky">
-        <div class="story-meta">
-          <span class="story-author">Sky</span>
-          <span class="story-badge">Partilha</span>
-        </div>
-        <div class="story-date">Publicado a 30 de abril de 2026</div>
-        <div class="story-reactions">
-          <span class="story-reaction" data-reaction-emoji="🫂" data-initial-count="2">🫂 2</span>
-        </div>
-        <div class="reaction-actions"></div>
-        <div class="story-body">
-          <p>Nasci, abri os olhos e não chorei, algo que surpreendeu todos os presentes na sala de parto. Olho aberto, jikulumessu, como ensina a cultura. Desde a infância nutri uma intuição muito forte, criatividade e imaginação férteis e sensibilidade muito altas, só não tinha noção disso. Bastava observar um pouco, para conhecer, bastava sentir um pouco para afetar o meu corpo (tive a minha menarca depois de um rapaz ter escrito por mensagem que gostava de mim, teve um efeito no meu corpo, senti euforia, felicidade e algo que identifico hoje como a sensação do primeiro amor ou paixoneta e isso teve um efeito hormonal em mim, claro, eram químicos do corpo a trabalhar).</p>
-          <p>Eu nunca pensei que essa sensibilidade fosse se tornar no que tornou. Tinha sonhos vívidos ao crescer, simbólicos, bonitos, coloridos e daqueles kinda dark que parecem premonitórios ou até mesmo protetivos (por exemplo sonhar quando alguém pode estar prestes a sofrer ou morrer ou sonhar que protegia as pessoas em camadas e plataformas criadas dentro do meu subconsciente, que as protegia dentro de mim, em mundos meus). A minha noção de espaço era precisa, as minhas imaginações eram vívidas, mas eu não ligava muito a isso, só era criança e sonhava e inventava.</p>
-          <p>Imaginações, na idade adulta tornaram-se "visões", pseudo-alucinações, imagens involuntárias dentro da minha cabeça. Na noite da morte da minha melhor amiga de infância, na madrugada em que ela estava a morrer, pensei nela. E fui ouvir uma música que tinha ouvido através dela anos antes. Everything must go, uma música sobre nos libertarmos de bens materiais e até não físicos, ideologias, mentalidades, pensamentoss (rancor, ilusão). Porque nada disso vai connosco quando partimos daqui. Só a nossa alma. Quase como se soubesse, mas não sabia.</p>
-          <p>As coisas começaram a ficar ainda mais estranhas dentro de um relacionamento em que estava, um relacionamento no qual entrei relutante, com a intuição a gritar para fugir dali. Beijei o meu parceiro e vi uma cobra vívida, a cores, na minha mente, a atacar-me. Simbolicamente, com a mente que tenho isso podia significar muita coisa, podia ser um alerta para eu ouvir a minha intuição e me afastar. Mas não me prendo aos significados, só aprendi a notar quando algo não está bem, e aquilo (o relacionamento), para mim, não estava bem e eu também não estava.</p>
-          <p>Tive psicose durante a relação. Viver 2 anos de algo que no fundo não queremos em constante flight or fight mode, em modo de sobrevivência, desespero, dor e aflição e medo, sem deixar transparecer, não só por nós como pelos outros traumatiza, deixa marcas. E quando terminou finalmente, poucas semanas depois começaram as vozes e as visões. De tudo. Não no mundo aqui fora, no mundo aqui de dentro. E eu interagia com elas e afetavam-me.</p>
-          <p>A minha sensibilidade tornou-se hipersensibilidade, a minha observação tornou-se hipervigilância. Sinto dores simbólicas, alertas, avisos, (por exemplo se acho que algo que possa fazer vá magoar alguém importante para mim sinto dores nos ovários - como se fosse perder os meus filhos, é essa a interpretação que a minha mente fez e colocou, dores no peito se acho que algo me vai partir o coração, sopros, sensações que entidades externas me tocam, convivem comigo, me avisam), o meu corpo se pensa que estou em perigo move-se ligeiramente involuntariamente pra me proteger.</p>
-          <p>Coisas muito complexas pra explicar e de novo não é só sobre o que significa simbolicamente, mas sim o facto de que não é um estado muito natural. É a minha nova natureza, mas a realidade é que, apesar de eu estar fisicamente bem, e as minhas trips sejam o meu subconsciente só a tentar me proteger, eu não estou bem. Estou medicada e acompanhada e digo e repito que pedir ajuda é o maior ato de amor que podemos fazer por nós mesmos e pelos que amamos. E sair da ignorância, pesquisar, perguntar, perceber, nutrir o insight. Porque esse insight vai nos salvar a vida.</p>
-          <p>Eu não tive os meus dois pais porque ambos ficaram esquizofrénicos e sei bem a marca que é perder a noção. Portanto dentro da minha lucidez, encorajo a procura de ajuda, a aceitar apoio, a não se sentirem sozinhos nisso, porque não estão, a perceberem que vai ficar tudo bem com os passos certos para o tratamento, a cura, a ajuda. Não tem mal nenhum yah. Um chá do bem, umas healing vibes, se até o sol é medicação e vitamina, o quê que tem um pill ou outro. Se não estivermos confortáveis com algo, falar, manifestar os nossos desconfortos a quem nos está a ajudar e ajustar tudo consoante aquilo que nos faz bem. É só gerir. E todos conseguimos, desde o quadraplégico ao insano. Acreditem sempre no poder de que vai ficar tudo bem, mesmo com tudo que já vivem, viram, viveram, ouviram, mesmo que tudo grite que não está tudo bem. Vai ficar. Daqui dei ❤️</p>
-        </div>
-      </article>
+    <nav class="chips" id="chips" aria-label="Categorias de histórias"></nav>
 
-      <article class="story-card" data-story-key="humberto">
-        <div class="story-meta">
-          <span class="story-author">Humberto</span>
-          <span class="story-badge">Partilha</span>
-        </div>
-        <div class="story-date">Publicado a 12 de abril de 2026</div>
-        <div class="story-reactions">
-          <span class="story-reaction" data-reaction-emoji="😢" data-initial-count="1">😢 1</span>
-          <span class="story-reaction" data-reaction-emoji="🤯" data-initial-count="3">🤯 3</span>
-          <span class="story-reaction" data-reaction-emoji="🫂" data-initial-count="5">🫂 5</span>
-        </div>
-        <div class="reaction-actions"></div>
-        <div class="story-body">
-          <p>A ignorância foi a minha pior inimiga há 11 anos — e eu vou explicar porquê. Estava num condomínio em Luanda, na casa de um amigo, quando o pessoal decidiu juntar-se para fumar erva. Na altura, se não me falha a memória, devia ser a minha terceira ou quarta vez a fumar. E, sinceramente, até aquele momento, eu ainda não percebia por que razão tanta gente gostava daquilo. Nunca tinha sentido grande coisa. Para mim, era só fumo, conversa e nada mais.</p>
-          <p>Mas nessa noite… tudo mudou. Estávamos sentados nuns bancos, numa zona com pouca iluminação. Coisas da banda. Só o cenário já metia respeito: sombras por todo o lado, pouca visibilidade, aquele ambiente pesado que quase parecia um aviso silencioso de que alguma coisa estava prestes a correr mal. Enquanto uns estavam na conversa — eu incluído — outro grupo estava concentrado a desfazer a erva e a colocá-la num cigarro já esvaziado do tabaco. Quando finalmente acabaram a missão, o pica começou a rodar de mão em mão.</p>
-          <p>Até que chegou a minha vez. Dei três passas fortes. Daquelas mesmo fundas. Segurei o ar nos pulmões o máximo que consegui. E, segundos depois de expirar, senti o meu coração a disparar. De repente, senti-me invencível. Olhei para um dos meus amigos e disse: “Dude, já volto.” E desatei a correr que nem um maluco até ao fim da rua, à velocidade máxima, como se tivesse acabado de descobrir um superpoder.</p>
-          <p>Fui e voltei. Quando parei, tentei recuperar a fôlego e comecei a sentir-me um pouco mais calmo. Ainda ficámos ali uns bons 20 minutos, só a dizer disparates e a rir de nada. Mas, à medida que o tempo passava, o ambiente ficava cada vez mais sombrio. Já estava praticamente tudo às escuras, e a única luz que tínhamos vinha dos iPhones. Entretanto, chegou a hora de voltar para casa do meu amigo. Era simples: bastava subir a rua durante uns cinco minutos e chegávamos.</p>
-          <p>Ou, pelo menos, era isso que eu pensava. Quando nos levantámos dos bancos e cada um começou a seguir para sua casa, agarrei o braço do meu amigo com força e pedi-lhe, quase como uma criança: “Não largues o meu braço até chegarmos a tua casa.” No fundo, eu já sentia que alguma coisa não estava bem. Começámos a subir a rua. Passados poucos passos, as minhas calças começaram a descer. Puxei-as para cima. Tudo bem. Continuámos. Mais alguns passos, e vejo um arbusto a mexer-se. Olhei para aquilo e pensei: “Espera… porque é que esse arbusto se mexeu, se nem sequer está vento?” Mas ignorei. Continuámos. Pouco depois, senti uma comichão estranha na orelha. Cocei. Seguimos caminho.</p>
-          <p>E então, depois de uns minutos a andar — minutos esses que pareceram uma eternidade — uma pergunta atravessou-me a cabeça como um choque: “Mas… já estamos a subir esta rua há tanto tempo… e ainda não chegámos?” Olhei para trás. E nesse exacto momento, quando virei o corpo 180 graus… estávamos de volta aos bancos. No exacto momento em que nos estávamos a despedir, cada um pronto para seguir o seu caminho.</p>
-          <p>Na altura, eu ainda não tinha percebido bem o que tinha acabado de acontecer. Pensei que talvez tivesse imaginado. Como se a minha mente tivesse apagado o momento em que nos despedimos e começámos a subir a rua. Voltei-me outra vez para a subida. Agarrei novamente o braço do meu amigo. E pedi-lhe, mais uma vez, para não me largar até chegarmos a casa. E sabem o que aconteceu? As calças voltaram a cair. O arbusto voltou a mexer-se. A comichão na orelha voltou.</p>
-          <p>E quando virei novamente o corpo 180 graus… estávamos outra vez nos bancos. Outra despedida. Outro início. Outro regresso ao mesmo ponto. Foi aí que percebi que alguma coisa estava profundamente errada. Eu tinha entrado num loop temporal. Vivi aquele mesmo momento vezes sem conta. Dez. Vinte. Trinta. Perdi a noção. Só sei que foi uma das experiências mais assustadoras que já tive com a erva, porque por mais que eu tentasse resistir, por mais que eu lutasse contra aquilo, o meu corpo acabava sempre por virar os 180 graus… e eu voltava aos bancos.</p>
-          <p>Ao fim da décima vez, eu já sabia exactamente o que ia acontecer. As calças iam cair. O arbusto ia mexer-se. A orelha ia dar sinal. E eu ia voltar ao início. Outra vez. E outra. E outra. Hoje, olhando para trás, quase desejava que essa experiência me tivesse traumatizado ainda mais do que traumatizou. Talvez assim eu tivesse parado ali. Talvez assim nunca mais tivesse tocado em erva. Talvez assim não tivesse acabado, mais tarde, na psiquiatria, vítima de um surto psicótico que quase me levou a tirar a minha própria vida.</p>
-          <p>Mas essa… ainda não é uma história que eu esteja pronto para contar. A lição, essa, é clara. Nem toda a gente pode consumir as mesmas coisas da mesma forma. Conhecermo-nos a nós próprios não é opcional — é necessário. E, se escolhemos consumir, temos de saber os nossos limites. Eu, infelizmente, aprendi ao errar, bastantes vezes nos últimos 11 anos, pois nem mesmo álcool posso consumir. Sempre fui teimoso. Os conselhos entravam-me por um ouvido e saíam pelo outro.</p>
-          <p>Hoje já não sou assim. Hoje presto muito mais atenção à informação que me passam. Tento aprender não só com os meus erros, mas também com os erros dos outros. Porque, sinceramente, depois daquela trip, eu nunca mais devia ter tocado em erva. Mas isso ficou no passado. E, de certa forma, também ajudou a moldar a pessoa consciente que sou hoje. Por isso, deixo-vos isto: Tenham cuidado com aquilo que consomem. E nunca tenham vergonha de pedir ajuda — seja a um profissional, seja a um amigo próximo. Porque às vezes, quando ignoramos os sinais, o preço pode ser muito mais alto do que imaginamos, falo por experiência.</p>
-        </div>
-      </article>
+    <section class="story-grid" id="storyList" aria-live="polite"></section>
+    <p class="list-msg" id="listMsg">A carregar histórias…</p>
+    <div class="more-wrap"><button type="button" class="btn btn-light" id="moreBtn" hidden>Ver mais histórias</button></div>
 
-      <article class="story-card" data-story-key="ametista">
-        <div class="story-meta">
-          <span class="story-author">Ametista</span>
-          <span class="story-badge">Partilha</span>
-        </div>
-        <div class="story-date">Publicado a 27 de março de 2026</div>
-        <div class="story-reactions">
-          <span class="story-reaction" data-reaction-emoji="🫂" data-initial-count="11">🫂 11</span>
-        </div>
-        <div class="reaction-actions"></div>
-        <div class="story-body">
-          <p>Foi num ano que tudo mudou. Senti o meu mundo a desabar. Talvez devido ao stress, burnout, má alimentação, ritmo acelerado, más decisões e assédio no trabalho que tive alucinações auditivas. Tive ataques de pânico, ansiedade, depressão, tremores. Hoje faria tudo diferente, mas esta doença ensinou me que devemos abrandar e cuidar da nossa saúde, do nosso bem estar e principalmente da nossa mente, pois estava num ritmo muito acelerado e sem rumo, querendo tudo rapidamente e sem forças para pensar direito.</p>
-          <p>Tentei ignorar as vozes da minha cabeça e continuar dia após dia até que "a água do meu copo transbordou". Fui internada e com a medicação as vozes que ouvia desapareceram, mas outras doenças despoletaram como a ansiedade, a depressão, o pânico. Assim com apoio da família frequentei o hospital de dia, frequentei a aeips, tive consultas de psicologia, e consultas de hipnose na clínica da mente. Mais tarde como sentia me melhor, deixei a medicação e as vozes voltaram e foi pior. Tentei o suicídio.</p>
-          <p>Decidi então não deixar a medicação, fazer terapia e após algum tempo procurar trabalho. Tanto o hospital de dia como aeips e o internamento tive com outras pessoas que sofriam de doenças mentais foi muito bom e importante. Juntos ajudavamos uns aos outros. Saíamos, jogávamos e partilhavamos experiências. É importante não sentirmos sozinhos e sem apoio e devemos sempre pedir ajuda sempre que precisarmos.</p>
-          <p>Sim foi difícil mas sempre que dava um pequeno passo na direção certa. Tive medo de sair de casa, de multidões, de escadas, andar de transportes e todos os dias dava um pequeno passo até que agora já vou ao cinema, a praia, às lojas. A minha ansiedade agora está estabilizada e estas pequenas conquistas eram celebradas. Agora felizmente estou a ter uma vida mais calma, criei rotinas de bem estar faço meditação, natação, saio, vejo filmes, vou inscrever-me no ginásio e estou com amigos, familiares e namorado.</p>
-          <p>Sempre gostei de ajudar e espero com a minha partilha possa ajudar mais pessoas. Não estão sozinhos. Luz, Força e fé. Um abraço. 🤗</p>
-        </div>
-      </article>
-    </section>
+    <footer class="site-foot">
+      <p>Para pedir a remoção de uma história ou comentário, escreve-nos no <a href="https://www.instagram.com/bluelava.comunidade" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+      <p><a href="privacidade.html" target="_top">Política de privacidade</a></p>
+    </footer>
   </main>
 
-  <div class="footer">Histórias estáticas — apenas as partilhas de Humberto, Sky, Sky (Micéu Bizarro) e Ametista.</div>
+  <div class="modal-backdrop" id="shareModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="modal-head">
+        <h2 id="shareTitle">Escreve a tua história</h2>
+        <button type="button" class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+      </div>
+      <form id="shareForm" novalidate>
+        <div class="field">
+          <label for="fCategory">Categoria</label>
+          <select id="fCategory" name="category" required aria-describedby="fCategoryHint">
+            <option value="">Escolhe uma categoria</option>
+          </select>
+          <p class="hint" id="fCategoryHint">Escolhe a que melhor descreve o teu diagnóstico ou experiência. Se ainda não tens diagnóstico, escolhe 'Outra'.</p>
+        </div>
+        <div class="field">
+          <label for="fNick">Nome ou alcunha <span style="font-weight:400">(opcional)</span></label>
+          <input type="text" id="fNick" name="nickname" maxlength="60" autocomplete="nickname" aria-describedby="fNickHint">
+          <p class="hint" id="fNickHint">Se deixares vazio, a história aparece como "Anónimo".</p>
+        </div>
+        <div class="field">
+          <label for="fText">A tua história</label>
+          <textarea id="fText" name="story_text" maxlength="10000" aria-describedby="fCounter"></textarea>
+          <p class="hint" id="fCounter" aria-live="polite">0 / 10000 caracteres (mínimo 50)</p>
+        </div>
+        <div class="rules"><strong>Para manter este espaço seguro:</strong> não incluas nomes de outras pessoas, contactos, nem detalhes de como te magoares. Não dês conselhos de medicação. Se estás em crise agora, liga <a href="tel:1411"><strong>1411</strong></a> ou <a href="tel:112"><strong>112</strong></a> antes de escrever.</div>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label class="check"><input type="checkbox" name="consent" id="fConsent"> <span>Percebo que a minha história vai ficar pública no site da Blue Lava depois de ser aprovada, e que pode revelar informação sobre a minha saúde. Li a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+        <button type="submit" class="btn" id="sendBtn">Enviar história</button>
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="stories-config.js"></script>
+  <script src="stories-data.js"></script>
+  <script src="bluelava-community.js"></script>
   <script>
-    const openStoryForm = document.getElementById('openStoryForm');
-    const closeStoryForm = document.getElementById('closeStoryForm');
-    const closeStoryFormFooter = document.getElementById('closeStoryFormFooter');
-    const storyForm = document.getElementById('storyForm');
-    const storyPart1 = document.getElementById('storyPart1');
-    const extraParts = document.getElementById('extraParts');
-    const part1Count = document.getElementById('part1Count');
-
-    function updateFormState() {
-      const length = storyPart1.value.length;
-      part1Count.textContent = `${length} / 10000 caracteres`;
-      if (length > 10000) {
-        extraParts.classList.add('open');
-      } else {
-        extraParts.classList.remove('open');
-      }
-    }
-
-    openStoryForm.addEventListener('click', () => {
-      storyForm.classList.add('open');
-      storyPart1.focus();
-      updateFormState();
-    });
-
-    function closeForm() {
-      storyForm.classList.remove('open');
-    }
-
-    closeStoryForm.addEventListener('click', closeForm);
-    closeStoryFormFooter.addEventListener('click', closeForm);
-    storyPart1.addEventListener('input', updateFormState);
-
-    const reactionEmojiList = ['❤️', '🤯', '🫂', '😢', '😮', '💪', '👍', '🙏', '🔥'];
-
-    function getReactionStorageKey(storyKey, emoji) {
-      return `storyReaction:${storyKey}:${emoji}`;
-    }
-
-    function getSavedReactionCount(storyKey, emoji) {
-      const value = localStorage.getItem(getReactionStorageKey(storyKey, emoji));
-      return value ? parseInt(value, 10) || 0 : 0;
-    }
-
-    function saveReactionCount(storyKey, emoji, count) {
-      localStorage.setItem(getReactionStorageKey(storyKey, emoji), count);
-    }
-
-    function updateReactionDisplay(card, emoji, count) {
-      const target = card.querySelector(`.story-reaction[data-reaction-emoji="${emoji}"]`);
-      if (target) {
-        target.textContent = `${emoji} ${count}`;
-      }
-    }
-
-    function getCommentStorageKey(storyKey) {
-      return `storyComment:${storyKey}`;
-    }
-
-    function getSavedComment(storyKey) {
-      return localStorage.getItem(getCommentStorageKey(storyKey)) || '';
-    }
-
-    function saveComment(storyKey, comment) {
-      localStorage.setItem(getCommentStorageKey(storyKey), comment);
-    }
-
-    function updateCommentCount(note, currentLength) {
-      note.textContent = `${currentLength} / 500 caracteres`;
-    }
-
-    function initializeStoryComments() {
-      document.querySelectorAll('.story-card[data-story-key]').forEach(card => {
-        const storyKey = card.dataset.storyKey;
-        const commentsContainer = document.createElement('div');
-        commentsContainer.className = 'comment-actions';
-
-        const commentToggle = document.createElement('button');
-        commentToggle.type = 'button';
-        commentToggle.className = 'comment-button';
-        commentToggle.textContent = 'Comments';
-
-        const commentPanel = document.createElement('div');
-        commentPanel.className = 'comment-panel';
-
-        const commentTextarea = document.createElement('textarea');
-        commentTextarea.className = 'comment-textarea';
-        commentTextarea.maxLength = 500;
-        commentTextarea.placeholder = 'Escreve um comentário de até 500 caracteres. Só aparece quando clicas em Comments.';
-
-        const commentNote = document.createElement('div');
-        commentNote.className = 'comment-note';
-        commentNote.textContent = '0 / 500 caracteres';
-
-        const commentSave = document.createElement('button');
-        commentSave.type = 'button';
-        commentSave.className = 'comment-save';
-        commentSave.textContent = 'Salvar comentário';
-
-        const commentStatus = document.createElement('div');
-        commentStatus.className = 'comment-status';
-        commentStatus.textContent = '';
-
-        const savedComment = getSavedComment(storyKey);
-        if (savedComment) {
-          commentTextarea.value = savedComment;
-          updateCommentCount(commentNote, savedComment.length);
-        }
-
-        commentTextarea.addEventListener('input', () => {
-          updateCommentCount(commentNote, commentTextarea.value.length);
-        });
-
-        commentToggle.addEventListener('click', () => {
-          commentPanel.classList.toggle('open');
-          if (commentPanel.classList.contains('open')) {
-            const saved = getSavedComment(storyKey);
-            commentTextarea.value = saved;
-            updateCommentCount(commentNote, saved.length);
-          }
-        });
-
-        commentSave.addEventListener('click', () => {
-          const comment = commentTextarea.value.trim();
-          saveComment(storyKey, comment);
-          commentStatus.textContent = 'Comentário guardado.';
-          setTimeout(() => { commentStatus.textContent = ''; }, 2000);
-        });
-
-        commentPanel.appendChild(commentTextarea);
-        commentPanel.appendChild(commentNote);
-        commentPanel.appendChild(commentSave);
-        commentPanel.appendChild(commentStatus);
-
-        commentsContainer.appendChild(commentToggle);
-        commentsContainer.appendChild(commentPanel);
-
-        card.insertBefore(commentsContainer, card.querySelector('.story-body'));
-      });
-    }
-
-    function initializeStoryReactions() {
-      document.querySelectorAll('.story-card[data-story-key]').forEach(card => {
-        const storyKey = card.dataset.storyKey;
-        const actions = card.querySelector('.reaction-actions');
-        if (!actions) return;
-
-        reactionEmojiList.forEach(emoji => {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'reaction-button';
-          button.textContent = emoji;
-          button.dataset.emoji = emoji;
-          button.addEventListener('click', () => {
-            let reactionNode = card.querySelector(`.story-reaction[data-reaction-emoji="${emoji}"]`);
-            const reactionsContainer = card.querySelector('.story-reactions');
-            if (!reactionNode && reactionsContainer) {
-              reactionNode = document.createElement('span');
-              reactionNode.className = 'story-reaction';
-              reactionNode.dataset.reactionEmoji = emoji;
-              reactionNode.dataset.initialCount = '0';
-              reactionsContainer.appendChild(reactionNode);
-            }
-            const initial = reactionNode ? parseInt(reactionNode.dataset.initialCount, 10) || 0 : 0;
-            const saved = getSavedReactionCount(storyKey, emoji);
-            const updated = saved + 1;
-            saveReactionCount(storyKey, emoji, updated);
-            updateReactionDisplay(card, emoji, initial + updated);
-          });
-          actions.appendChild(button);
-        });
-
-        card.querySelectorAll('.story-reaction').forEach(reactionNode => {
-          const emoji = reactionNode.dataset.reactionEmoji;
-          const initial = parseInt(reactionNode.dataset.initialCount, 10) || 0;
-          const saved = getSavedReactionCount(storyKey, emoji);
-          reactionNode.textContent = `${emoji} ${initial + saved}`;
-        });
-      });
-    }
-
-    initializeStoryComments();
-    initializeStoryReactions();
-
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('embed') === '1') {
+  (function () {
+    'use strict';
+    if (new URLSearchParams(window.location.search).get('embed') === '1') {
       document.body.classList.add('embedded');
     }
+
+    var BL = window.BlueLava;
+    var SEED = window.BLUELAVA_SEED || { categories: [], stories: [] };
+    var PAGE = 10;
+    var state = { online: false, categories: [], counts: {}, total: 0, selected: '', offset: 0, loading: false };
+
+    var $ = function (id) { return document.getElementById(id); };
+    var listEl = $('storyList'), msgEl = $('listMsg'), moreBtn = $('moreBtn'), chipsEl = $('chips');
+
+    function labelFor(slug) {
+      for (var i = 0; i < state.categories.length; i++) if (state.categories[i].slug === slug) return state.categories[i].label;
+      return slug || '';
+    }
+
+    function countSeed() {
+      var counts = {};
+      SEED.stories.forEach(function (s) { counts[s.category] = (counts[s.category] || 0) + 1; });
+      return counts;
+    }
+
+    function goOffline() {
+      state.online = false;
+      state.categories = SEED.categories.slice();
+      state.counts = countSeed();
+      state.total = SEED.stories.length;
+      $('shareBtn').hidden = true;
+      $('shareText').textContent = 'Partilhar novas histórias vai estar disponível em breve.';
+      $('offlineNotice').hidden = false;
+    }
+
+    function renderChips() {
+      var cats = state.categories.filter(function (c) { return state.counts[c.slug] > 0 || c.slug === state.selected; });
+      var html = '<button type="button" class="chip" data-slug="" aria-pressed="' + (state.selected === '') + '">Todas <span class="count">(' + state.total + ')</span></button>';
+      html += cats.map(function (c) {
+        return '<button type="button" class="chip" data-slug="' + BL.esc(c.slug) + '" aria-pressed="' + (state.selected === c.slug) + '">' +
+          BL.esc(c.label) + ' <span class="count">(' + (state.counts[c.slug] || 0) + ')</span></button>';
+      }).join('');
+      chipsEl.innerHTML = html;
+    }
+
+    chipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip');
+      if (!b) return;
+      var slug = b.getAttribute('data-slug');
+      if (slug === state.selected) return;
+      state.selected = slug;
+      var params = new URLSearchParams(window.location.search);
+      if (slug) params.set('categoria', slug); else params.delete('categoria');
+      var qs = params.toString();
+      history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : '') + window.location.hash);
+      renderChips();
+      loadStories(true);
+    });
+
+    function storyCard(s) {
+      var art = document.createElement('article');
+      art.className = 'story-card';
+      art.innerHTML =
+        '<div class="story-meta"><span class="story-author">' + BL.esc(s.nickname || 'Anónimo') + '</span>' +
+        '<span class="story-badge">' + BL.esc(labelFor(s.category)) + '</span></div>' +
+        '<div class="story-date">Publicado a ' + BL.esc(BL.fmtDate(s.created_at)) + '</div>' +
+        '<div class="story-body collapsed">' + BL.paragraphs(s.story_text) + '</div>' +
+        '<div class="story-actions">' +
+          '<button type="button" class="link-btn js-expand" aria-expanded="false" hidden>Ler história completa</button>' +
+          '<button type="button" class="btn btn-light js-comments" aria-expanded="false"><i class="fa-regular fa-comment" aria-hidden="true"></i> Comentários</button>' +
+          (state.online ? '<button type="button" class="link-btn small js-report">Denunciar</button>' : '') +
+        '</div>' +
+        '<div class="story-comments" hidden></div>';
+      art._story = s;
+      return art;
+    }
+
+    function checkOverflow(card) {
+      var body = card.querySelector('.story-body');
+      var btn = card.querySelector('.js-expand');
+      if (!body.classList.contains('collapsed')) return;
+      var over = body.scrollHeight > body.clientHeight + 2;
+      body.classList.toggle('overflows', over);
+      btn.hidden = !over;
+    }
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { listEl.querySelectorAll('.story-card').forEach(checkOverflow); }, 150);
+    });
+
+    listEl.addEventListener('click', function (e) {
+      var card = e.target.closest('.story-card');
+      if (!card) return;
+      var s = card._story;
+      var exp = e.target.closest('.js-expand');
+      if (exp) {
+        var body = card.querySelector('.story-body');
+        var open = body.classList.toggle('collapsed') === false;
+        body.classList.toggle('overflows', !open);
+        exp.textContent = open ? 'Mostrar menos' : 'Ler história completa';
+        exp.setAttribute('aria-expanded', String(open));
+        if (!open) card.scrollIntoView({ block: 'nearest' });
+        return;
+      }
+      var cb = e.target.closest('.js-comments');
+      if (cb) {
+        var box = card.querySelector('.story-comments');
+        var show = box.hidden;
+        box.hidden = !show;
+        cb.setAttribute('aria-expanded', String(show));
+        if (show && !box._mounted) {
+          box._mounted = true;
+          BL.mountComments(box, { story_id: Number(s.id) }, { offline: !state.online });
+        }
+        return;
+      }
+      var rb = e.target.closest('.js-report');
+      if (rb && !rb.disabled) {
+        rb.disabled = true;
+        BL.report('story', s.id)
+          .then(function () { rb.textContent = 'Obrigado. Vamos rever.'; })
+          .catch(function () { rb.disabled = false; rb.textContent = 'Não foi possível denunciar. Tenta outra vez.'; });
+      }
+    });
+
+    function seedPage(offset) {
+      var rows = SEED.stories
+        .filter(function (s) { return !state.selected || s.category === state.selected; })
+        .sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      return Promise.resolve(rows.slice(offset, offset + PAGE + 1));
+    }
+
+    function fetchPage(offset) {
+      if (!state.online) return seedPage(offset);
+      var q = 'stories?select=id,category,nickname,story_text,created_at&status=eq.approved&order=created_at.desc' +
+        '&limit=' + (PAGE + 1) + '&offset=' + offset;
+      if (state.selected) q += '&category=eq.' + encodeURIComponent(state.selected);
+      return BL.get(q);
+    }
+
+    function loadStories(reset, isFirst) {
+      if (state.loading) return Promise.resolve();
+      state.loading = true;
+      if (reset) { state.offset = 0; listEl.innerHTML = ''; }
+      moreBtn.hidden = true;
+      msgEl.hidden = false;
+      msgEl.textContent = 'A carregar histórias…';
+      return fetchPage(state.offset).then(function (rows) {
+        var hasMore = rows.length > PAGE;
+        rows = rows.slice(0, PAGE);
+        var added = rows.map(function (s) { var c = storyCard(s); listEl.appendChild(c); return c; });
+        added.forEach(checkOverflow);
+        state.offset += rows.length;
+        moreBtn.hidden = !hasMore;
+        if (!listEl.children.length) {
+          msgEl.textContent = 'Ainda não há histórias nesta categoria. Sê a primeira pessoa a partilhar.';
+        } else {
+          msgEl.hidden = true;
+        }
+      }).catch(function () {
+        if (isFirst && state.online) {
+          state.loading = false;
+          goOffline();
+          renderChips();
+          return loadStories(true);
+        }
+        msgEl.textContent = 'Não foi possível carregar as histórias agora. Tenta mais tarde.';
+      }).then(function () { state.loading = false; });
+    }
+
+    moreBtn.addEventListener('click', function () { loadStories(false); });
+
+    function fillCategorySelect() {
+      var sel = $('fCategory');
+      state.categories.forEach(function (c) {
+        var o = document.createElement('option');
+        o.value = c.slug;
+        o.textContent = c.label;
+        sel.appendChild(o);
+      });
+    }
+
+    /* ---------- Formulário de partilha ---------- */
+    var modal = $('shareModal'), form = $('shareForm'), statusEl = $('formStatus'), sendBtn = $('sendBtn');
+    var lastFocus = null;
+
+    function openModal() {
+      lastFocus = document.activeElement;
+      if (state.selected && !$('fCategory').value) $('fCategory').value = state.selected;
+      modal.hidden = false;
+      document.body.classList.add('modal-open');
+      $('fCategory').focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+      document.body.classList.remove('modal-open');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    $('shareBtn').addEventListener('click', openModal);
+    $('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+      if (e.key === 'Tab') {
+        var f = Array.prototype.filter.call(
+          modal.querySelectorAll('button, [href], input, select, textarea'),
+          function (el) { return !el.disabled && el.tabIndex !== -1 && el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    function updateCounter() {
+      $('fCounter').textContent = $('fText').value.length + ' / 10000 caracteres (mínimo 50)';
+    }
+    $('fText').addEventListener('input', updateCounter);
+
+    function setStatus(html, ok) {
+      statusEl.className = 'form-status ' + (ok ? 'ok' : 'err');
+      statusEl.innerHTML = html;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var category = form.category.value;
+      var text = form.story_text.value.trim();
+      var nick = form.nickname.value.trim().slice(0, 60);
+      if (!category) { setStatus('Escolhe uma categoria.', false); form.category.focus(); return; }
+      if (text.length < 50) { setStatus('A história precisa de pelo menos 50 caracteres.', false); form.story_text.focus(); return; }
+      if (!form.consent.checked) { setStatus('Para enviar, tens de aceitar que a história fique pública depois de aprovada.', false); form.consent.focus(); return; }
+      var done = function () {
+        form.reset();
+        updateCounter();
+        setStatus('Obrigado por partilhares. A tua história vai ser lida e, se estiver tudo bem, aparece aqui em breve. ' + BL.CRISIS, true);
+      };
+      if (form.website.value) { done(); return; }
+      sendBtn.disabled = true;
+      BL.post('stories', { category: category, nickname: nick, story_text: text, consent: true })
+        .then(done)
+        .catch(function () {
+          setStatus('Não foi possível enviar agora. O teu texto continua aqui. Copia-o para guardares e tenta outra vez daqui a pouco.', false);
+        })
+        .then(function () { sendBtn.disabled = false; });
+    });
+
+    /* ---------- Arranque ---------- */
+    function start() {
+      var wanted = new URLSearchParams(window.location.search).get('categoria') || '';
+      var ready = BL.configured
+        ? Promise.all([
+            BL.get('categories?select=slug,label,sort_order&order=sort_order.asc'),
+            BL.get('stories?select=category&status=eq.approved&limit=5000')
+          ]).then(function (r) {
+            state.online = true;
+            state.categories = r[0];
+            state.counts = {};
+            r[1].forEach(function (s) { state.counts[s.category] = (state.counts[s.category] || 0) + 1; });
+            state.total = r[1].length;
+          }).catch(goOffline)
+        : Promise.resolve(goOffline());
+      ready.then(function () {
+        var known = state.categories.some(function (c) { return c.slug === wanted; });
+        state.selected = known ? wanted : '';
+        fillCategorySelect();
+        renderChips();
+        loadStories(true, true);
+      });
+    }
+    start();
+  })();
   </script>
 </body>
 </html>

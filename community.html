@@ -18,12 +18,6 @@
       background-attachment:fixed,fixed,fixed;
     }
     header{background:linear-gradient(180deg,#000f2a,#2b4cb8);color:#fff;padding:20px;text-align:center}
-    .stats-banner{background:var(--accent);color:#fff;padding:10px 0;font-weight:700;overflow:hidden;position:relative}
-    .ticker{display:block;overflow:hidden;white-space:nowrap}
-    .ticker-track{display:inline-flex;align-items:center;gap:30px;padding-right:30px;min-width:max-content;animation:newsTicker 90s linear infinite;will-change:transform}
-    .stats-banner:hover .ticker-track{animation-play-state:paused}
-    .tip{font-size:.96rem}
-    @keyframes newsTicker{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
     #chart-section{width:100%;background:linear-gradient(180deg,#fff,#f7fbff);padding:18px 0}
     #chart-canvas{width:100%;max-width:980px;margin:0 auto;padding:0 16px;box-sizing:border-box}
     #chart-canvas canvas{width:100% !important;height:360px !important;max-height:360px}
@@ -50,7 +44,6 @@
     .saber-btn{display:inline-block;margin-top:10px;padding:8px 12px;background:var(--primary);color:#fff;border-radius:8px;text-decoration:none;font-weight:600;font-family:'Inter',sans-serif}
     .saber-btn:hover{opacity:.95;transform:translateY(-2px)}
     @media(max-width:700px){
-      .tip{font-size:.9rem}
       #chart-canvas{padding:0 12px}
       #chart-canvas canvas{height:300px !important;max-height:300px}
       .disorder-card{padding:14px 15px}
@@ -71,21 +64,7 @@
     </div>
   </header>
 
-  <div class="stats-banner" role="region" aria-label="Dicas rápidas de saúde mental com fontes fidedignas">
-    <div class="ticker">
-      <div class="ticker-track">
-        <span class="tip">🫁 <strong>Pânico:</strong> durante um ataque, respira como se enchesses e esvaziasses um balão bem devagar: entra pelo nariz 4 segundos, sai pela boca 6 segundos.</span>
-        <span class="tip">🧠 <strong>Ansiedade:</strong> faz o jogo 5-4-3-2-1: diz 5 coisas que vês, 4 que tocas, 3 que ouves, 2 que cheiras e 1 que saboreias.</span>
-        <span class="tip">💼 <strong>Stress:</strong> usa a regra 25-5: estuda ou trabalha 25 minutos e descansa 5 para esticar o corpo e beber água.</span>
-        <span class="tip">🔥 <strong>Burnout:</strong> imagina que a tua bateria está a 5%: para, come, dorme melhor e diz "agora não consigo" a tarefas extra.</span>
-        <span class="tip">🌤️ <strong>Depressão:</strong> escolhe uma micro-missão por dia, como tomar banho, abrir a janela e caminhar 10 minutos ao sol.</span>
-        <span class="tip">🔁 <strong>TOC:</strong> quando vier a vontade de repetir um ritual, tenta esperar só 2 minutos antes de agir e aumenta esse tempo aos poucos.</span>
-        <span class="tip">🗣️ <strong>Esquizofrenia:</strong> se ouvires vozes, fala com alguém de confiança e usa um plano simples: "ligar, sentar, respirar, pedir ajuda".</span>
-        <span class="tip">🧩 <strong>Autismo:</strong> leva um "kit calma" (auscultadores, objeto favorito, água) e faz pausas curtas em locais silenciosos.</span>
-        <span class="tip">🚨 <strong>Crise aguda:</strong> procura ajuda imediata (112) ou SNS 24: 808 24 24 24.</span>
-      </div>
-    </div>
-  </div>
+  <div class="stats-banner" role="note" aria-label="Contactos de emergência" style="background:#b9461f;color:#fff;padding:10px 14px;text-align:center;font-size:.92rem;line-height:1.7;white-space:normal"><strong>Em crise?</strong> <a href="tel:112" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">112</a> (emergência) · <a href="tel:1411" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">1411</a> (prevenção do suicídio e apoio psicológico) · SNS 24 <a href="tel:808242424" style="color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap">808 24 24 24</a>, opção 4</div>
 
   <nav class="site-nav" aria-label="Main navigation">
     <div class="container" style="display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 4px">
@@ -99,7 +78,8 @@
 
   <section id="chart-section">
     <div id="chart-canvas">
-      <canvas id="prevalenceChart" aria-label="Comparação estatística entre Portugal e o resto do mundo"></canvas>
+      <canvas id="prevalenceChart" aria-label="Prevalência anual em Portugal: 22,9% qualquer perturbação, 16,5% ansiedade, 7,9% perturbações do humor"></canvas>
+      <p style="margin:8px 0 0;font-size:.85rem;color:#555">Fonte: <a href="https://observador.pt/?p=233304" target="_blank" rel="noopener noreferrer">Estudo Epidemiológico Nacional de Saúde Mental</a>, dados de 2008–2009, adultos, prevalência a 12 meses.</p>
     </div>
   </section>
 
@@ -138,9 +118,7 @@
           {
             id: 1,
             category: 'Stress',
-            prevalencePt: 25,
-            prevalenceWorld: 8,
-            image: 'assets/images/stress-real.png',
+            image: 'assets/images/stress-real.jpg',
             sourceLabel: 'APA - Stress effects on body',
             sourceUrl: 'https://www.apa.org/topics/stress/body',
             paragraphs: [
@@ -153,9 +131,7 @@
           {
             id: 2,
             category: 'Ansiedade',
-            prevalencePt: 16.5,
-            prevalenceWorld: 4.4,
-            image: 'assets/images/ansiedade-real.png',
+            image: 'assets/images/ansiedade-real.jpg',
             sourceLabel: 'NIMH - Anxiety Disorders',
             sourceUrl: 'https://www.nimh.nih.gov/health/topics/anxiety-disorders',
             paragraphs: [
@@ -168,9 +144,7 @@
           {
             id: 3,
             category: 'Burnout',
-            prevalencePt: 10,
-            prevalenceWorld: 3,
-            image: 'assets/images/burnout-real.png',
+            image: 'assets/images/burnout-real.jpg',
             sourceLabel: 'WHO - Burn-out (ICD-11)',
             sourceUrl: 'https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon',
             paragraphs: [
@@ -183,9 +157,7 @@
           {
             id: 4,
             category: 'Depressão',
-            prevalencePt: 7.9,
-            prevalenceWorld: 5.7,
-            image: 'assets/images/depressao-real.png',
+            image: 'assets/images/depressao-real.jpg',
             sourceLabel: 'WHO - Depressive disorder',
             sourceUrl: 'https://www.who.int/news-room/fact-sheets/detail/depression',
             paragraphs: [
@@ -198,9 +170,7 @@
           {
             id: 5,
             category: 'Pânico',
-            prevalencePt: 4,
-            prevalenceWorld: 1.1,
-            image: 'assets/images/panico-real.png',
+            image: 'assets/images/panico-real.jpg',
             sourceLabel: 'NHS - Panic disorder',
             sourceUrl: 'https://www.nhs.uk/mental-health/conditions/panic-disorder/',
             paragraphs: [
@@ -213,9 +183,7 @@
           {
             id: 6,
             category: 'TOC',
-            prevalencePt: 1.5,
-            prevalenceWorld: 1.2,
-            image: 'assets/images/toc-real.png',
+            image: 'assets/images/toc-real.jpg',
             sourceLabel: 'NIMH - Obsessive-Compulsive Disorder',
             sourceUrl: 'https://www.nimh.nih.gov/health/topics/obsessive-compulsive-disorder-ocd',
             paragraphs: [
@@ -228,9 +196,7 @@
           {
             id: 7,
             category: 'Esquizofrenia',
-            prevalencePt: 0.43,
-            prevalenceWorld: 0.29,
-            image: 'assets/images/esquizofrenia-real.png',
+            image: 'assets/images/esquizofrenia-real.jpg',
             sourceLabel: 'WHO - Schizophrenia',
             sourceUrl: 'https://www.who.int/news-room/fact-sheets/detail/schizophrenia',
             paragraphs: [
@@ -243,9 +209,7 @@
           {
             id: 8,
             category: 'Autismo',
-            prevalencePt: 1.2,
-            prevalenceWorld: 1,
-            image: 'assets/images/autismo-real.png',
+            image: 'assets/images/autismo-real.jpg',
             sourceLabel: 'NICE - Autism guideline',
             sourceUrl: 'https://www.nice.org.uk/guidance/cg170',
             paragraphs: [
@@ -257,27 +221,16 @@
           }
         ];
 
-        const sortedDisorders = [...disorders].sort((a, b) => b.prevalencePt - a.prevalencePt);
+        
 
         function renderChart() {
           const canvas = document.getElementById('prevalenceChart');
           if (!canvas || typeof Chart === 'undefined') return;
-          const labels = sortedDisorders.map(item => item.category);
-          const ptData = sortedDisorders.map(item => item.prevalencePt);
-          const worldData = sortedDisorders.map(item => item.prevalenceWorld);
           new Chart(canvas.getContext('2d'), {
             type: 'bar',
             data: {
-              labels,
-              datasets: [{
-                label: 'Portugal (%)',
-                data: ptData,
-                backgroundColor: 'rgba(74, 144, 226, 0.85)'
-              }, {
-                label: 'Resto do mundo (%)',
-                data: worldData,
-                backgroundColor: 'rgba(22, 63, 138, 0.9)'
-              }]
+              labels: [['Qualquer', 'perturbação'], 'Ansiedade', ['Humor', '(inclui depressão)']],
+              datasets: [{ label: 'Adultos em Portugal num ano (%)', data: [22.9, 16.5, 7.9], backgroundColor: 'rgba(74, 144, 226, 0.85)' }]
             },
             options: {
               responsive: true,
